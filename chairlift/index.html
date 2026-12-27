@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chairlift, a recorded run | Abhinav Garg</title>
+<meta name="description" content="Watch a language model server at work: 24 questions, eight seats, one GPU.">
+<link rel="canonical" href="https://abhnvgrg.vercel.app/chairlift/">
+<meta property="og:title" content="Chairlift, a recorded run">
+<meta property="og:description" content="Watch a language model server at work: 24 questions, eight seats, one GPU.">
+<meta property="og:image" content="https://abhnvgrg.vercel.app/chairlift/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="recording.json" as="fetch" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23234036'/%3E%3Cpath d='M3 9 29 5M16 7v8M9 15h14v8H9z' fill='none' stroke='%23e6eedd' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face {
+  font-family: Recursive;
+  src: url("../fonts/recursive.woff2") format("woff2");
+  font-weight: 300 1000;
+  font-display: swap;
+}
+:root {
+  --paper: #e6eedd;
+  --sheet: #f0f5e9;
+  --rule: #a9c3a5;
+  --column: #b98e77;
+  --ink: #1d2b24;
+  --quiet: #4a5c51;
+  --others: #5b8069;
+  --others-reading: #33513f;
+  --mine: #2458b8;
+  --mine-reading: #142f63;
+  --alarm: #b3261e;
+  --row: 36px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.5 Recursive, system-ui, sans-serif;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+h1 { font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin: 0; }
+h2 { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 0; }
+p { margin: 0; }
+a { color: var(--mine); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--mine); outline-offset: 2px; }
+
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+header nav { display: flex; gap: 20px; }
+.lead { max-width: 68ch; margin-top: 16px; font-size: 18px; }
+.note { max-width: 72ch; margin-top: 8px; color: var(--quiet); font-size: 15px; }
+
+form { display: flex; gap: 12px; margin: 28px 0 0; flex-wrap: wrap; }
+input {
+  flex: 1 1 320px; min-width: 0; height: 48px; padding: 0 16px;
+  font: inherit; color: inherit; background: #fff;
+  border: 1.5px solid var(--ink); border-radius: 4px;
+}
+input::placeholder { color: var(--quiet); opacity: 1; }
+button {
+  font: inherit; font-weight: 600; color: var(--ink); background: transparent;
+  border: 1.5px solid var(--ink); border-radius: 4px; height: 48px; padding: 0 20px; cursor: pointer;
+}
+button:hover { background: var(--sheet); }
+button.main { background: var(--mine); border-color: var(--mine); color: #fff; }
+button.main:hover { background: var(--mine-reading); border-color: var(--mine-reading); }
+button.small { height: 30px; padding: 0 12px; font-size: 14px; }
+.player { display: flex; align-items: center; gap: 18px; margin-top: 24px; }
+#clock { font-size: 15px; color: var(--quiet); }
+#message:empty { display: none; }
+#message { min-height: 24px; margin-top: 8px; color: var(--alarm); font-weight: 600; font-size: 15px; }
+
+section { margin-top: 32px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 10px; }
+.key { display: flex; gap: 4px 18px; flex-wrap: wrap; font-size: 14px; color: var(--quiet); }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.key i { width: 14px; height: 14px; border-radius: 3px; }
+
+/* The log: one ruled line per seat, time running to the right edge, which is now. */
+.log { display: grid; grid-template-columns: 74px 1fr; background: var(--sheet); border: 1.5px solid var(--rule); border-width: 1.5px 0; }
+.log .names { border-right: 4px double var(--column); }
+.log .names div { height: var(--row); padding-left: 12px; line-height: var(--row); font-size: 14px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.log .names div:last-child, .log .lane:last-of-type { border-bottom: 0; }
+.track { position: relative; overflow: hidden; background-image: linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: calc(100% / var(--ticks)) 100%; background-position: -1px 0; }
+.lane { height: var(--row); border-bottom: 1px solid var(--rule); }
+.belt { position: absolute; inset: 0; will-change: transform; }
+.bar {
+  position: absolute; height: 22px; padding: 0 0 0 6px; border: 0; border-radius: 0 4px 4px 0;
+  background: var(--others); color: #fff; font-size: 13px; font-weight: 600; line-height: 22px; text-align: left; overflow: hidden; white-space: nowrap; cursor: default;
+}
+.bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--read, 0); background: var(--others-reading); }
+.bar b { position: relative; font-weight: 600; }
+.bar.tiny b { visibility: hidden; }
+.bar.mine { background: var(--mine); }
+.bar.mine::before { background: var(--mine-reading); }
+.bar.on, .cell.on { box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--ink); z-index: 2; }
+.axis { display: flex; justify-content: space-between; margin-left: 78px; padding-top: 4px; font-size: 13px; color: var(--quiet); }
+.empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 16px; color: var(--quiet); }
+.queue { display: flex; gap: 6px 8px; flex-wrap: wrap; align-items: center; min-height: 28px; margin-top: 10px; font-size: 14px; }
+.queue em { font-style: normal; border: 1.5px dashed var(--others); border-radius: 3px; padding: 0 7px; line-height: 22px; }
+.queue em.mine { border-color: var(--mine); color: var(--mine); font-weight: 600; }
+
+.pair { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; }
+#cache { display: grid; grid-template-columns: repeat(auto-fill, 13px); gap: 4px; }
+.cell { width: 13px; height: 13px; border-radius: 2px; border: 1px solid var(--rule); }
+.cell.kept { background: repeating-linear-gradient(135deg, var(--column) 0 1.5px, transparent 1.5px 4px); border-color: var(--column); }
+.cell.others { background: var(--others); border-color: var(--others); }
+.cell.mine { background: var(--mine); border-color: var(--mine); }
+.cell.shared { background: var(--ink); border-color: var(--ink); }
+#readout { margin-top: 12px; min-height: 48px; font-size: 14px; color: var(--quiet); }
+
+table { width: 100%; border-collapse: collapse; background: var(--sheet); border: solid var(--rule); border-width: 1.5px 0; }
+th, td { height: var(--row); padding: 4px 12px; border-bottom: 1px solid var(--rule); font-weight: 400; text-align: left; font-size: 15px; line-height: 1.3; }
+tr:last-child > * { border-bottom: 0; }
+td { border-left: 4px double var(--column); text-align: right; font-weight: 700; width: 116px; }
+
+#answers { list-style: none; margin: 0; padding: 0; columns: 3 300px; column-gap: 36px; }
+#answers li { display: grid; grid-template-columns: 34px minmax(0, 1fr); break-inside: avoid; padding: 12px 0 14px; border-top: 1px solid var(--rule); font-size: 15px; }
+#answers .n { font-weight: 700; color: var(--quiet); }
+#answers .q { font-weight: 700; }
+#answers .a { display: grid; margin-top: 2px; }
+#answers .a > * { grid-area: 1 / 1; white-space: pre-wrap; overflow-wrap: anywhere; }
+#answers .room { visibility: hidden; }
+#answers li.on { background: var(--sheet); }
+#answers .t { margin-top: 6px; font-size: 14px; color: var(--quiet); }
+#answers .t.bad { color: var(--alarm); }
+#nothing { color: var(--quiet); padding: 14px 12px; border: solid var(--rule); border-width: 1.5px 0; }
+pre { margin: 0; padding: 16px; background: var(--sheet); border: solid var(--rule); border-width: 1.5px 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 760px) {
+  main { padding: 24px 16px 48px; }
+  h1 { font-size: 36px; }
+  header { flex-wrap: wrap; }
+  .lead { font-size: 17px; }
+  form button { flex: 1 1 140px; }
+  .log { grid-template-columns: 58px 1fr; }
+  .log .names div { padding-left: 6px; }
+  .axis { margin-left: 62px; }
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Chairlift</h1>
+    <nav><a href="../">Abhinav Garg</a><a href="https://github.com/abhnvgrg/chairlift">Source and design notes</a></nav>
+  </header>
+  <p class="lead">A language model server you can watch while it works. When an answer is done, its seat goes to the next request at once, so nobody waits for the slowest rider.</p>
+  <p class="note" id="about">This is a recording of a real run, played back at the speed it happened.</p>
+  <div class="player">
+    <button class="main" id="again">Play again</button>
+    <span id="clock" role="status"></span>
+  </div>
+  <p id="message" role="alert"></p>
+
+  <section>
+    <div class="top">
+      <h2>Who is riding</h2>
+      <div class="key">
+        <span><i style="background:var(--others-reading)"></i>Reading the question</span>
+        <span><i style="background:var(--others)"></i>Writing the answer</span>
+      </div>
+    </div>
+    <div class="log">
+      <div class="names" id="names"></div>
+      <div class="track" id="track"><div id="lanes"></div><div class="belt" id="belt"></div><p class="empty" id="empty">The lift is empty.</p></div>
+    </div>
+    <div class="axis"><span>0</span><span id="end"></span></div>
+    <div class="queue" id="queue"></div>
+  </section>
+
+  <section class="pair">
+    <div>
+      <div class="top"><h2>The cache</h2></div>
+      <div id="cache" role="img" aria-label="Which request holds each block of the cache"></div>
+      <div class="key" style="margin-top:14px">
+        <span><i style="background:var(--others)"></i>In use</span>
+        <span><i style="background:var(--ink)"></i>Shared by several</span>
+        <span><i class="cell kept"></i>Free, but remembered</span>
+      </div>
+      <p id="readout"></p>
+    </div>
+    <div>
+      <div class="top"><h2>So far</h2></div>
+      <table>
+        <tr><th scope="row">Tokens written per second</th><td id="speed">0</td></tr>
+        <tr><th scope="row">Tokens written in total</th><td id="output">0</td></tr>
+        <tr><th scope="row">Prompt tokens it did not have to read again</th><td id="reused">0%</td></tr>
+        <tr><th scope="row">Times the model ran</th><td id="steps">0</td></tr>
+        <tr><th scope="row">Riders sent back to the queue to free memory</th><td id="preempted">0</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="top"><h2>What they asked</h2></div>
+    <p id="nothing">The questions and answers show up here as the recording plays.</p>
+    <ol id="answers" hidden></ol>
+    <p class="sr" id="said" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <div class="top"><h2>Run it yourself</h2></div>
+    <pre tabindex="0"><code>pip install git+https://github.com/abhnvgrg/chairlift
+chairlift serve HuggingFaceTB/SmolLM2-135M-Instruct</code></pre>
+    <p class="note">Then open http://127.0.0.1:8000 to get this page with your own questions. The small model runs on a laptop without a GPU.</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+let playing = null; // when it started
+let length = 1;
+const seconds = () => (playing === null ? 0 : Math.min(performance.now() / 1000 - playing, length));
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+const mine = new Set(); // numbers of this visitor's requests
+let about = { seats: 8, block_size: 16, max_output: 128 };
+let seats = []; // who sits where
+let bars = [];
+let last = null; // the newest picture from the server
+const origin = 0;
+let pointed = null;
+
+const span = () => Math.ceil(length);
+
+function setUp() {
+  $("names").replaceChildren(...Array.from({ length: about.seats }, (_, i) => el("div", "", `Seat ${i + 1}`)));
+  $("lanes").replaceChildren(...Array.from({ length: about.seats }, () => el("div", "lane")));
+  seats = Array(about.seats).fill(null);
+  bars.forEach((b) => b.node.remove());
+  bars = [];
+  measure();
+}
+
+function measure() {
+  document.documentElement.style.setProperty("--ticks", span());
+  $("end").textContent = `${span()} s`;
+  bars.forEach(place);
+  draw();
+}
+
+const scale = () => $("track").clientWidth / span();
+
+function place(b) {
+  const end = b.off ?? seconds(), width = Math.max(3, (end - b.on) * scale() - 2);
+  b.node.style.left = `${(b.on - origin) * scale()}px`;
+  b.node.style.width = `${width}px`;
+  b.node.classList.toggle("tiny", width < 13 + 7 * String(b.n).length);
+  if (b.first) b.node.style.setProperty("--read", `${Math.max(2, (b.first - b.on) * scale())}px`);
+}
+
+function draw() {
+  const now = seconds();
+  bars.forEach((b) => { if (!b.off) place(b); });
+  bars = bars.filter((b) => {
+    const gone = b.off && b.off < now - span() - 1;
+    if (gone) b.node.remove();
+    return !gone;
+  });
+  $("empty").hidden = bars.length > 0;
+}
+
+function loop() {
+  draw();
+  if (calm.matches) setTimeout(loop, 500);
+  else requestAnimationFrame(loop);
+}
+
+function show(p) {
+  const now = p.t;
+  last = p;
+  const riding = new Map(p.riders.map((r) => [r.n, r]));
+  for (const b of bars) {
+    if (!b.off && !riding.has(b.n)) {
+      b.off = now;
+      seats[b.seat] = null;
+      b.node.title = "";
+      place(b);
+    }
+  }
+  for (const r of p.riders) {
+    let b = bars.find((x) => x.n === r.n && !x.off);
+    if (!b) {
+      const seat = seats.indexOf(null);
+      if (seat < 0) continue;
+      b = { n: r.n, seat, on: now, node: el("div", "bar") };
+      b.node.append(el("b", "", r.n));
+      b.node.style.top = `calc(${seat} * var(--row) + 6px)`;
+      b.node.dataset.n = r.n;
+      seats[seat] = r.n;
+      bars.push(b);
+      $("belt").append(b.node);
+    }
+    b.rider = r;
+    b.first ??= r.output ? now : undefined;
+    b.node.classList.toggle("mine", mine.has(r.n));
+    place(b);
+  }
+
+  $("queue").replaceChildren(
+    ...(p.waiting.length ? [el("span", "", "Waiting for a seat:")] : []),
+    ...p.waiting.slice(0, 40).map((n) => el("em", mine.has(n) ? "mine" : "", n)),
+  );
+
+  const cells = $("cache").children;
+  if (cells.length !== p.blocks.length) $("cache").replaceChildren(...p.blocks.map((_, i) => { const c = el("div", "cell"); c.dataset.i = i; return c; }));
+  p.blocks.forEach((owner, i) => {
+    let kind = "cell";
+    if (owner === -1) kind += " kept";
+    else if (owner.length > 1) kind += " shared";
+    else if (owner.length) kind += mine.has(owner[0]) ? " mine" : " others";
+    if (cells[i].className !== kind) cells[i].className = kind;
+  });
+
+  $("speed").textContent = Math.round(p.output / p.t);
+  $("output").textContent = p.output.toLocaleString("en");
+  $("steps").textContent = p.steps.toLocaleString("en");
+  $("reused").textContent = p.prompt ? `${Math.round((100 * p.reused) / p.prompt)}%` : "0%";
+  $("preempted").textContent = p.preemptions.toLocaleString("en");
+  point(pointed);
+}
+
+/* Pointing at a request lights it up in the log and in the cache. */
+function point(what) {
+  pointed = what;
+  const cells = $("cache").children;
+  const owners = what?.block !== undefined && last ? last.blocks[what.block] : null;
+  const ns = new Set(what?.n ? [what.n] : Array.isArray(owners) ? owners : []);
+  bars.forEach((b) => b.node.classList.toggle("on", ns.has(b.n)));
+  for (let i = 0; i < cells.length; i++) {
+    const o = last.blocks[i];
+    cells[i].classList.toggle("on", what?.block === i || (what?.n !== undefined && Array.isArray(o) && o.includes(what.n)));
+  }
+  for (const row of $("answers").children) row.classList.toggle("on", ns.has(+row.dataset.n));
+  $("readout").textContent = describe(what, owners);
+}
+
+function describe(what, owners) {
+  if (what?.n) {
+    const b = bars.findLast((x) => x.n === what.n);
+    if (!b) return "";
+    const r = b.rider;
+    const reading = r.output ? `${r.output} of at most ${r.max} tokens written` : `read ${r.computed} of ${r.prompt} prompt tokens so far`;
+    return `Request ${b.n}: ${r.prompt} prompt tokens, ${r.reused} of them already in the cache; ${reading}.`;
+  }
+  if (what?.block !== undefined) {
+    if (owners === -1) return "Nobody is using this block, but its text is remembered. A prompt that starts the same way gets it for free.";
+    if (!owners) return "An empty block.";
+    if (owners.length > 1) return `Requests ${owners.join(", ")} share this block because their prompts start the same way.`;
+    return `This block belongs to request ${owners[0]}.`;
+  }
+  return `Each square holds ${about.block_size} tokens of memory. Point at a square, a bar or an answer to see what belongs together.`;
+}
+const target = (e) => {
+  const bar = e.target.closest?.(".bar");
+  if (bar) return { n: +bar.dataset.n };
+  const cell = e.target.closest?.("#cache .cell");
+  if (cell) return { block: +cell.dataset.i };
+  const row = e.target.closest?.("#answers li[data-n]");
+  if (row) return { n: +row.dataset.n };
+  return null;
+};
+document.addEventListener("pointerover", (e) => {
+  const t = target(e);
+  if (t || pointed) point(t);
+});
+
+/* One entry under "What they asked". Room for the whole answer is there from the start, so nothing jumps. */
+function entry(a) {
+  const row = el("li"), body = el("div"), answer = el("div", "a"), text = el("span"), times = el("div", "t", "Not asked yet");
+  const plain = (x) => x.replaceAll("**", "").trimEnd(); // no bold here, so leave out its marks
+  const room = el("span", "room", plain(a.parts.map(([, x]) => x).join("")));
+  let raw = "";
+  room.setAttribute("aria-hidden", "true");
+  answer.append(text, room);
+  body.append(el("div", "q", a.question), answer, times);
+  row.append(el("span", "n", a.n), body);
+  row.dataset.n = a.n;
+  const first = `First token in ${(a.parts[0][0] - a.asked).toFixed(2)}\u00a0s`;
+  return {
+    row,
+    asked() { times.textContent = "Waiting for a seat"; },
+    write(piece) {
+      if (!raw) times.textContent = first;
+      raw += piece;
+      text.textContent = plain(raw);
+    },
+    done() { times.textContent = `${first}, all ${a.usage.completion_tokens} in ${(a.done - a.asked).toFixed(1)}\u00a0s`; },
+  };
+}
+
+/* Playing. The pictures and pieces of text come out at the times at which they were recorded. */
+let recording = null;
+let run = 0;
+
+function play() {
+  const id = ++run, { frames, answers } = recording;
+  playing = null;
+  mine.clear();
+  last = null;
+  $("queue").replaceChildren();
+  setUp();
+  $("nothing").hidden = true;
+  $("answers").hidden = false;
+  const rows = new Map([...answers].sort((x, y) => x.n - y.n).map((a) => [a, entry(a)]));
+  $("answers").replaceChildren(...[...rows.values()].map((x) => x.row));
+  playing = performance.now() / 1000;
+  const moments = answers.flatMap((a) => [
+    [a.asked, () => rows.get(a).asked()],
+    ...a.parts.map(([t, text]) => [t, () => rows.get(a).write(text)]),
+    [a.done, () => rows.get(a).done()],
+  ]).sort((x, y) => x[0] - y[0]);
+  let f = 0, m = 0;
+  (function tick() {
+    if (id !== run) return;
+    const t = seconds();
+    while (m < moments.length && moments[m][0] <= t) moments[m++][1]();
+    while (f < frames.length && frames[f].t <= t) show(frames[f++]);
+    $("clock").textContent = t < length ? `${Math.floor(t)} of ${Math.ceil(length)} seconds` : `Done after ${Math.ceil(length)} seconds.`;
+    if (t < length) setTimeout(tick, 30);
+  })();
+}
+
+$("again").onclick = play;
+fetch("recording.json").then((r) => r.json()).then((d) => {
+  recording = d;
+  about = d.about;
+  length = d.frames[d.frames.length - 1].t;
+  const size = about.parameters >= 1e9 ? `${(about.parameters / 1e9).toFixed(1)} billion` : `${Math.round(about.parameters / 1e6)} million`;
+  const model = about.model.split("/").pop().replace("-Instruct", "");
+  $("about").textContent = `This is a recording of a real run, played back at the speed it happened: ${d.answers.length} questions, ${about.seats} seats, and ${model} (${size} parameters, so not every answer is a good one) on one ${about.gpu ?? "CPU"}.`;
+  play();
+}).catch(() => { $("message").textContent = "The recording did not load. Reload the page to try again."; });
+addEventListener("resize", measure);
+point(null);
+loop();
+</script>
+</body>
+</html>
