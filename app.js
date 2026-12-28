@@ -46,6 +46,7 @@ const once = (el, act, part) => new IntersectionObserver(([e], seen) => {
 if (!calm) { show(0); race.classList.add("on"); }
 once(race, run, 0.6);
 once($("#drop"), () => $("#drop").classList.add("seen"), 0.5);
+once($("#summit"), () => $("#summit").classList.add("seen"), 0.6);
 
 // The chairs only move while you can see them.
 new IntersectionObserver(([e]) => { $(".chairs").style.animationPlayState = e.isIntersecting ? "running" : "paused"; }).observe($(".cable"));

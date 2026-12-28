@@ -81,7 +81,7 @@
   </svg>
   <div class="wrap">
     <div class="say">
-      <h2 id="chairlift">Chairlift</h2>
+      <h2 id="chairlift"><span class="no">1</span>Chairlift</h2>
       <p>My own LLM server, written from scratch in PyTorch. When a seat frees up, the next request gets on.</p>
       <dl>
         <div><dt>5&times;</dt><dd>as fast as Hugging Face transformers. vLLM is still twice as fast.</dd></div>
@@ -99,7 +99,7 @@
 
 <section class="work demo">
   <div class="say">
-    <h2>Demo Factory</h2>
+    <h2><span class="no">2</span>Demo Factory</h2>
       <p>Turns a company's help pages into a support agent that shows its source.</p>
     <p class="links"><a href="https://youtu.be/7ZbJu9F597s">Watch the video</a></p>
   </div>
@@ -108,7 +108,7 @@
 
 <section class="work research" id="research-assistant">
   <div class="say">
-    <h2>Research assistant</h2>
+    <h2><span class="no">3</span>Research assistant</h2>
       <p>Answers with sources. A second model checked 48 of its claims, and 47 held up.</p>
     <p class="links"><a href="https://github.com/abhnvgrg/Research-Assistant">Code of version one</a></p>
   </div>
@@ -117,6 +117,11 @@
 </section>
 
 <section class="work vault">
+  <div class="say">
+    <h2><span class="no">4</span>NyayVault</h2>
+      <p>Police evidence logs that nobody can change in secret. Try it.</p>
+    <p class="links"><a href="https://github.com/abhnvgrg/dms-core">Code</a></p>
+  </div>
   <div class="panel">
     <ol id="log">
       <li><span>Phone collected, 09:12</span><code>8042d01a</code></li>
@@ -126,16 +131,11 @@
     </ol>
     <div class="try"><button type="button" id="tamper">Change entry 2</button><span id="verdict" role="status"></span></div>
   </div>
-  <div class="say">
-    <h2>NyayVault</h2>
-      <p>Police evidence logs that nobody can change in secret. Try it.</p>
-    <p class="links"><a href="https://github.com/abhnvgrg/dms-core">Code</a></p>
-  </div>
 </section>
 
 <section class="work cred">
   <div class="say">
-    <h2>cred-ible</h2>
+    <h2><span class="no">5</span>cred-ible</h2>
       <p>Credit scores, with reasons, for people who have no credit history. Top 40 of 300 at InOut Hacks.</p>
     <p class="links"><a href="https://cred-ible.vercel.app/">Live site</a><a href="https://github.com/abhnvgrg/Cred-ible">Code</a></p>
   </div>
@@ -152,7 +152,7 @@
 
 <section class="work amazon">
   <div class="say">
-    <h2>Amazon ML Challenge</h2>
+    <h2><span class="no">6</span>Amazon ML Challenge</h2>
       <p>Which records are the same business? Solo, in 72 hours. I scored 0.966; the top 50 started at 0.985.</p>
     <p class="links"><a href="https://github.com/abhnvgrg/amazon-ml-2026-entity-resolution">Code</a></p>
   </div>
@@ -165,7 +165,7 @@
 
 <section class="work risk">
   <div class="say">
-    <h2>Portfolio Risk Engine</h2>
+    <h2><span class="no">7</span>Portfolio Risk Engine</h2>
       <p>Replays 13 past crises on your money. Here, 60% stocks and 40% bonds.</p>
     <p class="links"><a href="https://github.com/abhnvgrg/portfolio-risk-engine">Code</a></p>
   </div>
@@ -174,7 +174,7 @@
 
 <section class="work arthur">
   <div class="say">
-    <h2>ARTHUR</h2>
+    <h2><span class="no">8</span>ARTHUR</h2>
       <p>An assistant with 36 tools that asks before it acts.</p>
   </div>
   <div class="panel"><div class="dialog" id="arthur">
@@ -187,13 +187,13 @@
 </section>
 
 <section class="oss" id="open-source">
-  <div class="wrap">
+  <div class="summit wrap" id="summit">
     <h2>Eleven pull requests merged</h2>
-    <div class="drop" id="drop">
-      <div><b>340,005</b><i></i></div>
-      <div><b>8</b><i></i></div>
-      <p>Vulnerable PHP versions a security scanner missed, before and after my fix.</p>
-    </div>
+    <p>One flag for each, on four projects.</p>
+    <svg class="range broad" viewBox="0 0 1240 430" role="img" aria-label="Four mountains with eleven flags: three for CVE Binary Tool, five for Docling, two for Weights and Biases and one for legacy2mcp."><path class="far" d="M-900 420L-762 273L-624 350L-485 238L-347 350L-209 203L-71 350L67 256L205 350L344 220L482 350L620 273L758 350L896 238L1035 350L1173 203L1311 350L1449 256L1587 350L1725 220L1864 350L2002 273L2140 350L2140 420z"/><path class="lit" d="M199 420L461 70L519 420z"/><path class="shade" d="M461 70L723 420H519z"/><path class="cap" d="M461 70L390.3 164.5l29.7 -18.9 25.5 32.1 28.3 -34.0 29.7 24.6L531.7 164.5z"/><text x="461" y="326" font-size="60">5</text><path class="lit" d="M-94 420L143 158L195 420z"/><path class="shade" d="M143 158L380 420H195z"/><path class="cap" d="M143 158L79.0 228.7l26.9 -14.1 23.0 24.1 25.6 -25.5 26.9 18.4L207.0 228.7z"/><text x="143" y="349" font-size="60">3</text><path class="lit" d="M556 420L779 206L828 420z"/><path class="shade" d="M779 206L1002 420H828z"/><path class="cap" d="M779 206L718.7 263.8l25.3 -11.6 21.7 19.6 24.1 -20.8 25.3 15.0L839.3 263.8z"/><text x="779" y="362" font-size="60">2</text><path class="lit" d="M890 420L1097 262L1143 420z"/><path class="shade" d="M1097 262L1304 420H1143z"/><path class="cap" d="M1097 262L1041.0 304.7l23.5 -8.5 20.2 14.5 22.4 -15.4 23.5 11.1L1153.0 304.7z"/><text x="1097" y="377" font-size="60">1</text><a href="https://github.com/ossf/cve-bin-tool/pull/6690" tabindex="-1" aria-hidden="true"><title>Versions written v5.4.0, #6690</title><g transform="translate(99.0 209.6)"><g class="flag" style="--i:0"><path class="pole" d="M0 0V-46"/><path class="cloth" d="M0 -46H31.3l-7.8 10.1 7.8 10.1H0z"/></g></g></a><a href="https://github.com/ossf/cve-bin-tool/pull/6678" tabindex="-1" aria-hidden="true"><title>Works when cisa.gov is down, #6678</title><g transform="translate(143.0 161.0)"><g class="flag" style="--i:1"><path class="pole" d="M0 0V-46"/><path class="cloth" d="M0 -46H31.3l-7.8 10.1 7.8 10.1H0z"/></g></g></a><a href="https://github.com/ossf/cve-bin-tool/pull/6679" tabindex="-1" aria-hidden="true"><title>One builder for package URLs, #6679</title><g transform="translate(187.0 209.6)"><g class="flag" style="--i:2"><path class="pole" d="M0 0V-46"/><path class="cloth" d="M0 -46H31.3l-7.8 10.1 7.8 10.1H0z"/></g></g></a><a href="https://github.com/docling-project/docling-pipelines/pull/1017" tabindex="-1" aria-hidden="true"><title>Runs that never ended, #1017</title><g transform="translate(373.0 190.6)"><g class="flag" style="--i:3"><path class="pole" d="M0 0V-46"/><path class="cloth" d="M0 -46H31.3l-7.8 10.1 7.8 10.1H0z"/></g></g></a><a href="https://github.com/docling-project/docling-pipelines/pull/1018" tabindex="-1" aria-hidden="true"><title>Adapter nobody could create, #1018</title><g transform="translate(417.0 131.8)"><g class="flag" style="--i:4"><path class="pole" d="M0 0V-46"/><path class="cloth" d="M0 -46H31.3l-7.8 10.1 7.8 10.1H0z"/></g></g></a><a href="https://github.com/docling-project/docling-pipelines/pull/44" tabindex="-1" aria-hidden="true"><title>Dropbox connector, #44</title><g transform="translate(461.0 73.0)"><g class="flag" style="--i:5"><path class="pole" d="M0 0V-46"/><path class="cloth" d="M0 -46H31.3l-7.8 10.1 7.8 10.1H0z"/></g></g></a><a href="https://github.com/docling-project/docling-pipelines/pull/1019" tabindex="-1" aria-hidden="true"><title>Secrets that were not JSON, #1019</title><g transform="translate(505.0 131.8)"><g class="flag" style="--i:6"><path class="pole" d="M0 0V-46"/><path class="cloth" d="M0 -46H31.3l-7.8 10.1 7.8 10.1H0z"/></g></g></a><a href="https://github.com/docling-project/docling-pipelines/pull/1020" tabindex="-1" aria-hidden="true"><title>Option that was refused, #1020</title><g transform="translate(549.0 190.6)"><g class="flag" style="--i:7"><path class="pole" d="M0 0V-46"/><path class="cloth" d="M0 -46H31.3l-7.8 10.1 7.8 10.1H0z"/></g></g></a><a href="https://github.com/wandb/rai-toolkit/pull/68" tabindex="-1" aria-hidden="true"><title>NaN no longer passes, #68</title><g transform="translate(757.0 230.1)"><g class="flag" style="--i:8"><path class="pole" d="M0 0V-46"/><path class="cloth" d="M0 -46H31.3l-7.8 10.1 7.8 10.1H0z"/></g></g></a><a href="https://github.com/wandb/rai-toolkit/pull/61" tabindex="-1" aria-hidden="true"><title>Contract tests for adapters, #61</title><g transform="translate(801.0 230.1)"><g class="flag" style="--i:9"><path class="pole" d="M0 0V-46"/><path class="cloth" d="M0 -46H31.3l-7.8 10.1 7.8 10.1H0z"/></g></g></a><a href="https://github.com/OWASP/legacy2mcp/pull/397" tabindex="-1" aria-hidden="true"><title>Finds Starlette routes, #397</title><g transform="translate(1097.0 265.0)"><g class="flag" style="--i:10"><path class="pole" d="M0 0V-46"/><path class="cloth" d="M0 -46H31.3l-7.8 10.1 7.8 10.1H0z"/></g></g></a><path class="snow" d="M-900 432V404C-292 378 194 426 742 410S1714 380 2140 414V432z"/></svg>
+    <svg class="range narrow" viewBox="0 0 350 250" role="img" aria-label="Four mountains with eleven flags: three for CVE Binary Tool, five for Docling, two for Weights and Biases and one for legacy2mcp."><path class="far" d="M-300 240L-257 158L-214 201L-170 138L-127 201L-84 118L-41 201L2 148L45 201L89 128L132 201L175 158L218 201L261 138L305 201L348 118L391 201L434 148L477 201L520 128L564 201L607 158L650 201L650 240z"/><path class="lit" d="M48 240L140 44L160 240z"/><path class="shade" d="M140 44L232 240H160z"/><path class="cap" d="M140 44L115.2 96.9l10.4 -10.6 8.9 18.0 9.9 -19.1 10.4 13.8L164.8 96.9z"/><text x="140" y="187" font-size="30">5</text><path class="lit" d="M-26 240L56 98L74 240z"/><path class="shade" d="M56 98L138 240H74z"/><path class="cap" d="M56 98L33.8 136.3l9.3 -7.7 8.0 13.0 8.9 -13.8 9.3 10.0L78.2 136.3z"/><text x="56" y="202" font-size="30">3</text><path class="lit" d="M143 240L222 116L239 240z"/><path class="shade" d="M222 116L301 240H239z"/><path class="cap" d="M222 116L200.6 149.5l9.0 -6.7 7.7 11.4 8.5 -12.1 9.0 8.7L243.4 149.5z"/><text x="222" y="207" font-size="30">2</text><path class="lit" d="M223 240L298 138L315 240z"/><path class="shade" d="M298 138L373 240H315z"/><path class="cap" d="M298 138L277.7 165.5l8.5 -5.5 7.3 9.4 8.1 -9.9 8.5 7.2L318.3 165.5z"/><text x="298" y="212" font-size="30">1</text><a href="https://github.com/ossf/cve-bin-tool/pull/6690" tabindex="-1" aria-hidden="true"><title>Versions written v5.4.0, #6690</title><g transform="translate(35.0 137.2)"><g class="flag" style="--i:0"><path class="pole" d="M0 0V-25"/><path class="cloth" d="M0 -25H17.0l-4.2 5.5 4.2 5.5H0z"/></g></g></a><a href="https://github.com/ossf/cve-bin-tool/pull/6678" tabindex="-1" aria-hidden="true"><title>Works when cisa.gov is down, #6678</title><g transform="translate(56.0 101.0)"><g class="flag" style="--i:1"><path class="pole" d="M0 0V-25"/><path class="cloth" d="M0 -25H17.0l-4.2 5.5 4.2 5.5H0z"/></g></g></a><a href="https://github.com/ossf/cve-bin-tool/pull/6679" tabindex="-1" aria-hidden="true"><title>One builder for package URLs, #6679</title><g transform="translate(77.0 137.2)"><g class="flag" style="--i:2"><path class="pole" d="M0 0V-25"/><path class="cloth" d="M0 -25H17.0l-4.2 5.5 4.2 5.5H0z"/></g></g></a><a href="https://github.com/docling-project/docling-pipelines/pull/1017" tabindex="-1" aria-hidden="true"><title>Runs that never ended, #1017</title><g transform="translate(98.0 136.5)"><g class="flag" style="--i:3"><path class="pole" d="M0 0V-25"/><path class="cloth" d="M0 -25H17.0l-4.2 5.5 4.2 5.5H0z"/></g></g></a><a href="https://github.com/docling-project/docling-pipelines/pull/1018" tabindex="-1" aria-hidden="true"><title>Adapter nobody could create, #1018</title><g transform="translate(119.0 91.7)"><g class="flag" style="--i:4"><path class="pole" d="M0 0V-25"/><path class="cloth" d="M0 -25H17.0l-4.2 5.5 4.2 5.5H0z"/></g></g></a><a href="https://github.com/docling-project/docling-pipelines/pull/44" tabindex="-1" aria-hidden="true"><title>Dropbox connector, #44</title><g transform="translate(140.0 47.0)"><g class="flag" style="--i:5"><path class="pole" d="M0 0V-25"/><path class="cloth" d="M0 -25H17.0l-4.2 5.5 4.2 5.5H0z"/></g></g></a><a href="https://github.com/docling-project/docling-pipelines/pull/1019" tabindex="-1" aria-hidden="true"><title>Secrets that were not JSON, #1019</title><g transform="translate(161.0 91.7)"><g class="flag" style="--i:6"><path class="pole" d="M0 0V-25"/><path class="cloth" d="M0 -25H17.0l-4.2 5.5 4.2 5.5H0z"/></g></g></a><a href="https://github.com/docling-project/docling-pipelines/pull/1020" tabindex="-1" aria-hidden="true"><title>Option that was refused, #1020</title><g transform="translate(182.0 136.5)"><g class="flag" style="--i:7"><path class="pole" d="M0 0V-25"/><path class="cloth" d="M0 -25H17.0l-4.2 5.5 4.2 5.5H0z"/></g></g></a><a href="https://github.com/wandb/rai-toolkit/pull/68" tabindex="-1" aria-hidden="true"><title>NaN no longer passes, #68</title><g transform="translate(211.5 135.4)"><g class="flag" style="--i:8"><path class="pole" d="M0 0V-25"/><path class="cloth" d="M0 -25H17.0l-4.2 5.5 4.2 5.5H0z"/></g></g></a><a href="https://github.com/wandb/rai-toolkit/pull/61" tabindex="-1" aria-hidden="true"><title>Contract tests for adapters, #61</title><g transform="translate(232.5 135.4)"><g class="flag" style="--i:9"><path class="pole" d="M0 0V-25"/><path class="cloth" d="M0 -25H17.0l-4.2 5.5 4.2 5.5H0z"/></g></g></a><a href="https://github.com/OWASP/legacy2mcp/pull/397" tabindex="-1" aria-hidden="true"><title>Finds Starlette routes, #397</title><g transform="translate(298.0 141.0)"><g class="flag" style="--i:10"><path class="pole" d="M0 0V-25"/><path class="cloth" d="M0 -25H17.0l-4.2 5.5 4.2 5.5H0z"/></g></g></a><path class="snow" d="M-300 252V224C-110 198 42 246 213 230S517 200 650 234V252z"/></svg>
+  </div>
+  <div class="wrap">
     <div class="cols">
       <div><h3>OSSF CVE Binary Tool</h3><ul>
         <li><a href="https://github.com/ossf/cve-bin-tool/pull/6690">Versions written v5.4.0</a></li>
@@ -210,6 +210,11 @@
         <li><a href="https://github.com/wandb/rai-toolkit/pull/61">Contract tests for adapters</a></li></ul></div>
       <div><h3>OWASP legacy2mcp</h3><ul>
         <li><a href="https://github.com/OWASP/legacy2mcp/pull/397">Finds Starlette routes</a></li></ul></div>
+    </div>
+    <div class="drop" id="drop">
+      <div><b>340,005</b><i></i></div>
+      <div><b>8</b><i></i></div>
+      <p>Vulnerable PHP versions a security scanner missed, before and after my fix.</p>
     </div>
   </div>
 </section>

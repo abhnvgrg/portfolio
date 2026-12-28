@@ -46,7 +46,7 @@ h1, h2 { font-weight: 820; letter-spacing: -0.03em; text-wrap: balance; }
 
 /* 1. The hero */
 .hero { background: var(--deep); color: #fff; padding: 0 var(--edge) 72px; }
-.hero :focus-visible, .end :focus-visible, .oss :focus-visible { outline-color: var(--go); }
+.hero :focus-visible, .end :focus-visible { outline-color: var(--go); }
 header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 28px; padding: 28px 0; }
 header strong { font-size: 20px; font-weight: 780; }
 header nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
@@ -130,6 +130,8 @@ figcaption button:hover { background: #fff; }
 .work { padding: 88px var(--edge); display: grid; gap: 48px 80px; align-items: center; }
 .work p { text-wrap: pretty; }
 .work h2 { font-size: 64px; line-height: 1; }
+.no { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 22px; border-radius: 50%; background: var(--deep); color: #fff; font-size: 26px; line-height: 1; letter-spacing: 0; }
+.arthur .no { margin-inline: auto; }
 .work .say > p:not(.links) { margin-top: 20px; max-width: 25em; font-size: 21px; }
 .work .links { margin-top: 26px; font-size: 19px; }
 .panel { border-radius: 14px; padding: 60px; overflow: hidden; }
@@ -152,7 +154,7 @@ figcaption button:hover { background: #fff; }
 /* Research assistant and the risk engine: words on top, a drawing as wide as the page */
 .research .say, .risk .say { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 88px; }
 .research h2, .risk h2 { grid-row: span 2; }
-.work.research .say > p:not(.links), .work.risk .say > p:not(.links) { margin-top: 6px; }
+.work.research .say > p:not(.links), .work.risk .say > p:not(.links) { margin-top: 80px; }
 .work.research .links, .work.risk .links { margin-top: 18px; }
 .claims { width: 100%; overflow: visible; }
 .claims circle { fill: var(--pass); }
@@ -161,7 +163,7 @@ figcaption button:hover { background: #fff; }
 .ring { fill: none; stroke: var(--red); stroke-width: 3.4; stroke-linecap: round; filter: url(#pencil); }
 
 /* NyayVault */
-.vault { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+.vault { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
 #log { font-size: 21px; }
 #log li { position: relative; display: flex; justify-content: space-between; gap: 12px; background: #fff; padding: 19px 24px; border-radius: 6px; transition: background .25s; }
 #log li + li { margin-top: 22px; }
@@ -220,20 +222,32 @@ figcaption button:hover { background: #fff; }
 .dialog span { display: block; min-height: 28px; margin-top: 20px; line-height: 28px; }
 
 /* 4. Open source */
-.oss { background: var(--night); color: #fff; padding: 136px 0; }
+.oss { padding-bottom: 112px; }
 .oss h2, .end h2 { font-size: 60px; line-height: 1; }
-.drop { margin-top: 40px; }
+.summit { background: var(--sky); padding-top: 104px; overflow: hidden; }
+.summit p { margin-top: 14px; font-size: 21px; }
+.range { width: 100%; margin-top: 4px; overflow: visible; }
+.narrow { display: none; }
+.range .far { fill: #b4d5ec; } .range .lit { fill: #4d8fc4; } .range .shade { fill: #2f6fa8; }
+.range .cap, .range .snow { fill: var(--snow); }
+.range text { fill: #fff; font-weight: 820; text-anchor: middle; }
+.range .pole { stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; }
+.range .cloth { fill: var(--go); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.range a:hover .cloth { fill: #fff; }
+.js .summit:not(.seen) .flag { transform: scaleY(0); }
+.js .summit.seen .flag { transition: transform .35s calc(var(--i) * 90ms) cubic-bezier(.3, 1.6, .5, 1); }
+.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 20px; }
+.cols h3 { font-size: 20px; font-weight: 750; }
+.cols ul { margin-top: 10px; display: grid; gap: 7px; }
+.cols a { text-decoration-color: #93a59d; }
+.drop { margin-top: 88px; }
 .drop div { display: grid; grid-template-columns: 190px 1fr; align-items: center; }
 .drop b { font-size: 40px; line-height: 1.25; font-weight: 800; letter-spacing: -0.03em; }
 .drop i { height: 26px; background: var(--red); transform-origin: left; }
-.drop div + div i { width: 3px; background: #35c98c; }
-.drop p { margin-top: 12px; color: #b9c5c0; }
+.drop div + div i { width: 4px; background: var(--pass); }
+.drop p { margin-top: 12px; color: var(--quiet); }
 .js .drop:not(.seen) i { transform: scaleX(0); }
 .js .drop.seen i { transform: none; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
-.cols { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px 40px; margin-top: 52px; }
-.cols h3 { font-size: 20px; font-weight: 750; }
-.cols ul { margin-top: 10px; display: grid; gap: 7px; }
-.cols a { text-decoration-color: #5d6b66; }
 
 /* 5. Background, 6. Contact */
 .about { padding: 72px 0; }
@@ -248,8 +262,6 @@ figcaption button:hover { background: #fff; }
   .spot { max-width: 620px; }
   .work { grid-template-columns: minmax(0, 1fr); padding-block: 68px; }
   .film { height: 560px; }
-  .vault .say { order: -1; }
-  .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   :root { --edge: 20px; }
@@ -278,6 +290,7 @@ figcaption button:hover { background: #fff; }
   .panel { margin-inline: -8px; padding: 32px 20px; border-radius: 12px; }
   .work + .oss { margin-top: 44px; }
   .work h2 { font-size: 44px; }
+  .no { width: 44px; height: 44px; margin-bottom: 16px; font-size: 22px; }
   .work .say > p:not(.links) { margin-top: 14px; font-size: 18px; }
   .work .links { margin-top: 18px; font-size: 17px; }
   .film { height: 380px; }
@@ -310,8 +323,14 @@ figcaption button:hover { background: #fff; }
   .drop div { grid-template-columns: 1fr; }
   .drop div + div { margin-top: 10px; }
   .cols, .about .wrap { grid-template-columns: minmax(0, 1fr); }
-  .cols { gap: 28px; margin-top: 40px; }
-  .oss { padding: 84px 0; }
+  .cols { gap: 28px; margin-top: 24px; }
+  .oss { padding: 0 0 64px; }
+  .summit { padding-top: 64px; }
+  .summit p { font-size: 18px; }
+  .broad { display: none; }
+  .narrow { display: block; margin-top: 10px; }
+  .range .pole { stroke-width: 2.2; } .range .cloth { stroke-width: 1.6; }
+  .drop { margin-top: 56px; }
   .end { padding: 60px 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
