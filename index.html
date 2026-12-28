@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abhinav Garg | AI/ML engineer</title>
-<meta name="description" content="I look for bugs that look like success. LLM serving, agents and retrieval, with nine pull requests merged into Docling, W&amp;B and OSSF projects.">
+<meta name="description" content="I look for bugs that look like success. LLM serving, agents and retrieval, with ten pull requests merged into Docling, W&amp;B and OSSF projects.">
 <link rel="canonical" href="https://abhnvgrg.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Abhinav Garg | AI/ML engineer">
@@ -58,7 +58,7 @@
     <tr>
       <td class="said"><output>http-kernel v5.4.0: <span class="wrong">0 CVEs<svg class="mark" style="--n:1;left:-6px;top:3px" width="80" height="22" aria-hidden="true"><path pathLength="1" d="M1 15C17 9 31 15 45 10C57 6 66 12 78 7C62 11 48 13 26 17"/></svg></span></output></td>
       <td><b>Version 5.4.0 has two.</b> The scanner sorted the letter v below every digit, so v5.4.0 looked older than 5.0.0 and fell outside every range it checked.</td>
-      <td class="where"><a href="https://github.com/ossf/cve-bin-tool/pull/6690">OSSF CVE Binary Tool #6690</a> <span>in review</span></td>
+      <td class="where"><a href="https://github.com/ossf/cve-bin-tool/pull/6690">OSSF CVE Binary Tool #6690</a> <span>merged</span></td>
     </tr>
     <tr>
       <td class="said"><output>100% done, <span class="wrong">running<svg class="mark" style="--n:2;left:-6px;top:3px" width="90" height="22" aria-hidden="true"><path pathLength="1" d="M1 8C20 13 36 7 54 12C68 15 78 9 88 11C72 8 52 6 30 7"/></svg></span></output></td>
@@ -128,10 +128,11 @@
 
 <section id="open-source" class="prs">
   <h2>Open source</h2>
-  <p>Nine pull requests merged since September 2026: into the CVE scanner of the Open Source Security Foundation, IBM's Docling, and a toolkit from Weights &amp; Biases.</p>
+  <p>Ten pull requests merged since September 2026: into the CVE scanner of the Open Source Security Foundation, IBM's Docling, and a toolkit from Weights &amp; Biases.</p>
   <table class="ledger">
     <thead><tr><th scope="col">Project</th><th scope="col">What changed</th><th scope="col">State</th></tr></thead>
     <tbody>
+      <tr><td><a href="https://github.com/ossf/cve-bin-tool/pull/6690">OSSF CVE Binary Tool #6690</a></td><td>Versions written like v5.4.0 no longer hide from the scan. Over 742,108 affected PHP versions, missed matches fell from 340,005 to 8</td><td class="state">merged</td></tr>
       <tr><td><a href="https://github.com/ossf/cve-bin-tool/pull/6678">OSSF CVE Binary Tool #6678</a></td><td>Keeps the list of known exploits when cisa.gov cannot be reached, instead of crashing</td><td class="state">merged</td></tr>
       <tr><td><a href="https://github.com/ossf/cve-bin-tool/pull/6679">OSSF CVE Binary Tool #6679</a></td><td>One place that builds package URLs, in place of a copy in most language parsers</td><td class="state">merged</td></tr>
       <tr><td><a href="https://github.com/docling-project/docling-pipelines/pull/44">Docling Pipelines #44</a></td><td>A Dropbox connector: paging, lazy downloads, two ways to sign in, 43 tests</td><td class="state">merged</td></tr>
