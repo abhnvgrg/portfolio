@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abhinav Garg | AI/ML engineer</title>
-<meta name="description" content="I look for bugs that look like success. LLM serving, agents and retrieval, with ten pull requests merged into Docling, W&amp;B and OSSF projects.">
+<meta name="description" content="I look for bugs that look like success. LLM serving, agents and retrieval, with eleven pull requests merged into Docling, OWASP, OSSF and W&amp;B projects.">
 <link rel="canonical" href="https://abhnvgrg.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Abhinav Garg | AI/ML engineer">
@@ -12,167 +12,227 @@
 <meta property="og:url" content="https://abhnvgrg.vercel.app/">
 <meta property="og:image" content="https://abhnvgrg.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e6eedd">
+<meta name="theme-color" content="#0d4a38">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = "js"</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abhinav Garg","url":"https://abhnvgrg.vercel.app/","email":"mailto:abhinavdev.co@gmail.com","jobTitle":"AI/ML engineer","sameAs":["https://github.com/abhnvgrg","https://www.linkedin.com/in/abhnvgrg/"]}</script>
 </head>
 <body>
 <svg class="sr" aria-hidden="true"><filter id="pencil" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="3" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="1.8" result="rough"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter></svg>
-<div class="page">
 
-<header class="top">
-  <strong>Abhinav Garg</strong>
-  <nav aria-label="Main">
-    <a href="#projects">Projects</a>
-    <a href="#open-source">Open source</a>
-    <a href="#background">Background</a>
-    <a href="resume.pdf">Resume</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+<div class="hero">
+  <header>
+    <strong>Abhinav Garg</strong>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#open-source">Open source</a>
+      <a href="resume.pdf">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <div class="open">
+    <div>
+      <h1>I look for bugs that look like success.</h1>
+      <p>I build LLM systems, then check that they really work. Third-year CS student, looking for an AI or ML internship.</p>
+      <div class="actions">
+        <a class="button" href="mailto:abhinavdev.co@gmail.com">Email me</a>
+        <a href="resume.pdf">Resume</a>
+        <a href="https://github.com/abhnvgrg">GitHub</a>
+        <a href="https://www.linkedin.com/in/abhnvgrg/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="spot">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ask"><h2>How many of these are wrong?</h2><span id="count" aria-live="polite"></span></div>
+      <details name="spot" open>
+        <summary><svg class="ic ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><svg class="ic no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M8 8l8 8M16 8l-8 8"/></svg><output>score <span class="wrong">1.0<svg class="mark" viewBox="0 0 56 43" style="width:2.947em;height:2.263em;left:-0.579em;top:-0.421em" aria-hidden="true"><path pathLength="1" d="M39 5C23-1 5 6 3 20C1 34 20 41 34 38C51 35 57 21 51 11C46 3 32 1 20 6"/></svg></span>, passed</output><span class="chip"><span>check</span><span>wrong</span></span></summary>
+        <p><b>The judge returned NaN.</b> Python’s <span class="mono">min(1.0, nan)</span> is 1.0. <a href="https://github.com/wandb/rai-toolkit/pull/68">Fixed in W&amp;B rai-toolkit</a></p>
+      </details>
+      <details name="spot">
+        <summary><svg class="ic ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><svg class="ic no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M8 8l8 8M16 8l-8 8"/></svg><output>http-kernel v5.4.0: <span class="wrong">0 CVEs<svg class="mark" viewBox="0 0 80 22" style="width:4.211em;height:1.158em;left:-0.316em;top:0.158em" aria-hidden="true"><path pathLength="1" d="M1 15C17 9 31 15 45 10C57 6 66 12 78 7C62 11 48 13 26 17"/></svg></span></output><span class="chip"><span>check</span><span>wrong</span></span></summary>
+        <p><b>It has two.</b> The scanner sorted the letter v below every digit. <a href="https://github.com/ossf/cve-bin-tool/pull/6690">Fixed in OSSF CVE Binary Tool</a></p>
+      </details>
+      <details name="spot">
+        <summary><svg class="ic ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><svg class="ic no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M8 8l8 8M16 8l-8 8"/></svg><output>100% done, <span class="wrong">running<svg class="mark" viewBox="0 0 90 22" style="width:4.737em;height:1.158em;left:-0.316em;top:0.158em" aria-hidden="true"><path pathLength="1" d="M1 8C20 13 36 7 54 12C68 15 78 9 88 11C72 8 52 6 30 7"/></svg></span></output><span class="chip"><span>check</span><span>wrong</span></span></summary>
+        <p><b>It was over, with one failure.</b> Only the successes were counted. <a href="https://github.com/docling-project/docling-pipelines/pull/1017">Fixed in Docling Pipelines</a></p>
+      </details>
+      <details name="spot">
+        <summary><svg class="ic ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><svg class="ic no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M8 8l8 8M16 8l-8 8"/></svg><output>{<span class="wrong">'user': 'app'<svg class="mark" viewBox="0 0 152 14" style="width:8.000em;height:0.737em;left:-0.158em;top:1.105em" aria-hidden="true"><path pathLength="1" d="M1 6C22 2 46 8 70 5C98 2 124 8 149 4C122 7 84 10 40 9"/></svg></span>}</output><span class="chip"><span>check</span><span>wrong</span></span></summary>
+        <p><b>That is Python, not JSON.</b> No program could read the secret. <a href="https://github.com/docling-project/docling-pipelines/pull/1019">Fixed in Docling Pipelines</a></p>
+      </details>
+      <details name="spot">
+        <summary><svg class="ic ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><svg class="ic no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M8 8l8 8M16 8l-8 8"/></svg><output>reviewed in <span class="wrong">3 rounds<svg class="mark" viewBox="0 0 114 44" style="width:6.000em;height:2.316em;left:-0.632em;top:-0.421em" aria-hidden="true"><path pathLength="1" d="M72 5C40-1 5 5 3 21C2 37 42 42 70 39C103 36 116 23 108 12C100 2 66 0 38 6"/></svg></span></output><span class="chip"><span>check</span><span>wrong</span></span></summary>
+        <p><b>One round, three times.</b> It repeated the same searches. <a href="#research-assistant">My own project. I rebuilt it.</a></p>
+      </details>
+    </div>
+  </div>
+</div>
 
 <main>
-<div class="open">
-  <h1>I look for bugs that look like success.</h1>
-  <p>A crash gets fixed the same day. The bugs that worry me return a perfect score, a green tick or an empty list, and nobody looks twice. I build LLM systems, and I spend a lot of that time checking whether they are really doing what they say.</p>
-  <p>I'm a third-year computer science student, looking for an internship in AI or ML engineering. I'm open to contract work too.</p>
-  <div class="actions">
-    <a class="button" href="mailto:abhinavdev.co@gmail.com">Email me</a>
-    <a href="resume.pdf">Resume (PDF)</a>
-    <a href="https://github.com/abhnvgrg">GitHub</a>
-    <a href="https://www.linkedin.com/in/abhnvgrg/">LinkedIn</a>
-  </div>
-</div>
-
-<h2 id="found">Five I found</h2>
-<table class="ledger">
-  <thead><tr><th scope="col">What it said</th><th scope="col">What was true</th><th scope="col">Where</th></tr></thead>
-  <tbody>
-    <tr>
-      <td class="said"><output>score <span class="wrong">1.0<svg class="mark" style="--n:0;left:-11px;top:-8px" width="56" height="43" aria-hidden="true"><path pathLength="1" d="M39 5C23-1 5 6 3 20C1 34 20 41 34 38C51 35 57 21 51 11C46 3 32 1 20 6"/></svg></span>, passed</output></td>
-      <td><b>The judge never gave a score.</b> The model grading the answer had returned NaN, and in Python <span class="mono">min(1.0, nan)</span> is 1.0. No answer became a perfect one.</td>
-      <td class="where"><a href="https://github.com/wandb/rai-toolkit/pull/68">W&amp;B rai-toolkit #68</a> <span>merged</span></td>
-    </tr>
-    <tr>
-      <td class="said"><output>http-kernel v5.4.0: <span class="wrong">0 CVEs<svg class="mark" style="--n:1;left:-6px;top:3px" width="80" height="22" aria-hidden="true"><path pathLength="1" d="M1 15C17 9 31 15 45 10C57 6 66 12 78 7C62 11 48 13 26 17"/></svg></span></output></td>
-      <td><b>Version 5.4.0 has two.</b> The scanner sorted the letter v below every digit, so v5.4.0 looked older than 5.0.0 and fell outside every range it checked.</td>
-      <td class="where"><a href="https://github.com/ossf/cve-bin-tool/pull/6690">OSSF CVE Binary Tool #6690</a> <span>merged</span></td>
-    </tr>
-    <tr>
-      <td class="said"><output>100% done, <span class="wrong">running<svg class="mark" style="--n:2;left:-6px;top:3px" width="90" height="22" aria-hidden="true"><path pathLength="1" d="M1 8C20 13 36 7 54 12C68 15 78 9 88 11C72 8 52 6 30 7"/></svg></span></output></td>
-      <td><b>It had finished, with a failure in it.</b> Only successes were counted, so one failed document kept the whole run open for good.</td>
-      <td class="where"><a href="https://github.com/docling-project/docling-pipelines/pull/1017">Docling Pipelines #1017</a> <span>merged</span></td>
-    </tr>
-    <tr>
-      <td class="said"><output>{<span class="wrong">'user': 'app'<svg class="mark" style="--n:3;left:-3px;top:21px" width="152" height="14" aria-hidden="true"><path pathLength="1" d="M1 6C22 2 46 8 70 5C98 2 124 8 149 4C122 7 84 10 40 9"/></svg></span>}</output></td>
-      <td><b>That is Python, not JSON.</b> Secrets from Vault came back looking fine to a person and broke for every program that tried to parse them.</td>
-      <td class="where"><a href="https://github.com/docling-project/docling-pipelines/pull/1019">Docling Pipelines #1019</a> <span>merged</span></td>
-    </tr>
-    <tr>
-      <td class="said"><output>reviewed in <span class="wrong">3 rounds<svg class="mark" style="--n:4;left:-12px;top:-8px" width="114" height="44" aria-hidden="true"><path pathLength="1" d="M72 5C40-1 5 5 3 21C2 37 42 42 70 39C103 36 116 23 108 12C100 2 66 0 38 6"/></svg></span></output></td>
-      <td><b>One round, three times.</b> My own research assistant reviewed its draft, then ran the same searches again. The tests only checked that the loop ran. I rebuilt it.</td>
-      <td class="where"><a href="#research-assistant">Research assistant</a> <span>mine</span></td>
-    </tr>
-  </tbody>
-</table>
-
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="lift" id="chairlift">
-    <div>
-      <h3>Chairlift</h3>
-      <p>A server for language models, written from scratch in PyTorch. It answers many people at once with the ideas vLLM is built on: continuous batching, a paged KV cache, prefix caching and speculative decoding.</p>
-      <dl class="facts"><dt>5 times</dt><dd>as fast as Hugging Face transformers, with 256 real questions on one T4 GPU. vLLM is still twice as fast, and the design notes say why.</dd><dt>180 of 180</dt><dd>random workloads got the same answers as from transformers, token for token</dd></dl>
-
-      <p class="links"><a href="chairlift/">Watch a recorded run</a><a href="https://github.com/abhnvgrg/chairlift">Code</a><a href="https://github.com/abhnvgrg/chairlift/blob/main/docs/design.md">Design notes</a></p>
+<section class="lift" id="projects" aria-labelledby="chairlift">
+  <svg class="cable" viewBox="0 0 1600 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="far" d="M0 150 210 84l120 40 190-88 170 84 150-56 210 74 160-96 190 76 200-62v154H0z"/>
+    <path class="snow" d="M0 188C220 200 380 170 620 176s420-12 620-30 260-14 360-10v84H0z"/>
+    <g class="pines"><path transform="translate(70 196) scale(1)" d="M0-44 13-20H6L17 0H3v8H-3V0H-17L-6-20H-13z"/><path transform="translate(112 204) scale(0.75)" d="M0-44 13-20H6L17 0H3v8H-3V0H-17L-6-20H-13z"/><path transform="translate(395 184) scale(0.8)" d="M0-44 13-20H6L17 0H3v8H-3V0H-17L-6-20H-13z"/><path transform="translate(432 190) scale(1.05)" d="M0-44 13-20H6L17 0H3v8H-3V0H-17L-6-20H-13z"/><path transform="translate(700 176) scale(0.7)" d="M0-44 13-20H6L17 0H3v8H-3V0H-17L-6-20H-13z"/><path transform="translate(985 168) scale(1)" d="M0-44 13-20H6L17 0H3v8H-3V0H-17L-6-20H-13z"/><path transform="translate(1026 172) scale(0.7)" d="M0-44 13-20H6L17 0H3v8H-3V0H-17L-6-20H-13z"/><path transform="translate(1270 150) scale(0.85)" d="M0-44 13-20H6L17 0H3v8H-3V0H-17L-6-20H-13z"/><path transform="translate(1490 142) scale(1.1)" d="M0-44 13-20H6L17 0H3v8H-3V0H-17L-6-20H-13z"/><path transform="translate(1535 150) scale(0.75)" d="M0-44 13-20H6L17 0H3v8H-3V0H-17L-6-20H-13z"/></g>
+    <path class="rope" d="M-10 112.6L1610 18.0"/>
+    <g transform="translate(0 112)"><g class="chairs"><g transform="translate(-900 52.2)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#ffffff"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#ffffff"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#ffffff"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(-750 43.5)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#d63a22"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#d63a22"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#d63a22"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(-600 34.8)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#0d4a38"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#0d4a38"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#0d4a38"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(-450 26.1)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#ffcf33"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#ffcf33"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#ffcf33"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(-300 17.4)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#2f6fb0"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#2f6fb0"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#2f6fb0"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(-150 8.7)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#ffffff"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#ffffff"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#ffffff"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(0 -0.0)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#d63a22"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#d63a22"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#d63a22"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(150 -8.7)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#0d4a38"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#0d4a38"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#0d4a38"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(300 -17.4)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#ffcf33"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#ffcf33"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#ffcf33"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(450 -26.1)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#2f6fb0"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#2f6fb0"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#2f6fb0"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(600 -34.8)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#ffffff"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#ffffff"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#ffffff"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(750 -43.5)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#d63a22"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#d63a22"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#d63a22"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(900 -52.2)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#0d4a38"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#0d4a38"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#0d4a38"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(1050 -60.9)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#ffcf33"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#ffcf33"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#ffcf33"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(1200 -69.6)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#2f6fb0"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#2f6fb0"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#2f6fb0"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(1350 -78.3)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#ffffff"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#ffffff"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#ffffff"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(1500 -87.0)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#d63a22"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#d63a22"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#d63a22"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(1650 -95.7)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#0d4a38"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#0d4a38"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#0d4a38"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g><g transform="translate(1800 -104.4)"><path class="iron" d="M15 50V22a7 7 0 0 0-7-7H0V0"/><circle cx="0" cy="24.500" r="7" fill="#ffcf33"/><path d="M-8.500 51V41.500a8.500 8.500 0 0 1 17 0V51z" fill="#ffcf33"/><path class="iron" d="M-14 51h30"/><path class="legs" d="M-6 52v10M4 52v10" stroke="#ffcf33"/><path class="iron" d="M-15 63.500h14M-3 66h14"/></g></g></g>
+  </svg>
+  <div class="wrap">
+    <div class="say">
+      <h2 id="chairlift">Chairlift</h2>
+      <p>My own LLM server, written from scratch in PyTorch. When a seat frees up, the next request gets on.</p>
+      <dl>
+        <div><dt>5&times;</dt><dd>as fast as Hugging Face transformers. vLLM is still twice as fast.</dd></div>
+        <div><dt>180/180</dt><dd>random tests gave the same answers</dd></div>
+      </dl>
+      <p class="links"><a href="chairlift/">Watch a real run</a><a href="https://github.com/abhnvgrg/chairlift">Code</a><a href="https://github.com/abhnvgrg/chairlift/blob/main/docs/design.md">Design notes</a></p>
     </div>
-    <figure>
-      <h4>Fixed batches of eight: 8.5 seconds</h4><svg viewBox="0 0 700 153" aria-hidden="true"><rect width="700" height="152" fill="#f0f5e9"/><path d="M0 0.5H700" stroke="#b7cdb2"/><path d="M0 19.5H700" stroke="#b7cdb2"/><path d="M0 38.5H700" stroke="#b7cdb2"/><path d="M0 57.5H700" stroke="#b7cdb2"/><path d="M0 76.5H700" stroke="#b7cdb2"/><path d="M0 95.5H700" stroke="#b7cdb2"/><path d="M0 114.5H700" stroke="#b7cdb2"/><path d="M0 133.5H700" stroke="#b7cdb2"/><path d="M0 152.5H700" stroke="#b7cdb2"/><rect x="0.0" y="3.5" width="20.5" height="13" rx="2" fill="#5b8069"/><rect x="0.0" y="3.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="74.4" y="3.5" width="36.0" height="13" rx="2" fill="#5b8069"/><rect x="74.4" y="3.5" width="2.6" height="13" rx="1" fill="#33513f"/><rect x="341.1" y="3.5" width="47.0" height="13" rx="2" fill="#5b8069"/><rect x="341.1" y="3.5" width="2.5" height="13" rx="1" fill="#33513f"/><rect x="481.8" y="3.5" width="52.4" height="13" rx="2" fill="#5b8069"/><rect x="481.8" y="3.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="0.0" y="22.5" width="53.4" height="13" rx="2" fill="#5b8069"/><rect x="0.0" y="22.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="74.4" y="22.5" width="108.5" height="13" rx="2" fill="#5b8069"/><rect x="74.4" y="22.5" width="2.6" height="13" rx="1" fill="#33513f"/><rect x="341.1" y="22.5" width="34.4" height="13" rx="2" fill="#5b8069"/><rect x="341.1" y="22.5" width="2.5" height="13" rx="1" fill="#33513f"/><rect x="481.8" y="22.5" width="60.4" height="13" rx="2" fill="#5b8069"/><rect x="481.8" y="22.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="0.0" y="41.5" width="23.4" height="13" rx="2" fill="#5b8069"/><rect x="0.0" y="41.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="74.4" y="41.5" width="27.6" height="13" rx="2" fill="#5b8069"/><rect x="74.4" y="41.5" width="2.6" height="13" rx="1" fill="#33513f"/><rect x="341.1" y="41.5" width="139.2" height="13" rx="2" fill="#5b8069"/><rect x="341.1" y="41.5" width="2.5" height="13" rx="1" fill="#33513f"/><rect x="481.8" y="41.5" width="89.8" height="13" rx="2" fill="#5b8069"/><rect x="481.8" y="41.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="0.0" y="60.5" width="30.7" height="13" rx="2" fill="#5b8069"/><rect x="0.0" y="60.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="74.4" y="60.5" width="27.6" height="13" rx="2" fill="#5b8069"/><rect x="74.4" y="60.5" width="2.6" height="13" rx="1" fill="#33513f"/><rect x="341.1" y="60.5" width="128.8" height="13" rx="2" fill="#5b8069"/><rect x="341.1" y="60.5" width="2.5" height="13" rx="1" fill="#33513f"/><rect x="481.8" y="60.5" width="22.6" height="13" rx="2" fill="#5b8069"/><rect x="481.8" y="60.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="0.0" y="79.5" width="8.2" height="13" rx="2" fill="#5b8069"/><rect x="0.0" y="79.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="74.4" y="79.5" width="152.9" height="13" rx="2" fill="#5b8069"/><rect x="74.4" y="79.5" width="2.6" height="13" rx="1" fill="#33513f"/><rect x="341.1" y="79.5" width="34.4" height="13" rx="2" fill="#5b8069"/><rect x="341.1" y="79.5" width="2.5" height="13" rx="1" fill="#33513f"/><rect x="481.8" y="79.5" width="215.3" height="13" rx="2" fill="#5b8069"/><rect x="481.8" y="79.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="0.0" y="98.5" width="72.9" height="13" rx="2" fill="#5b8069"/><rect x="0.0" y="98.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="74.4" y="98.5" width="265.3" height="13" rx="2" fill="#5b8069"/><rect x="74.4" y="98.5" width="2.6" height="13" rx="1" fill="#33513f"/><rect x="341.1" y="98.5" width="52.6" height="13" rx="2" fill="#5b8069"/><rect x="341.1" y="98.5" width="2.5" height="13" rx="1" fill="#33513f"/><rect x="481.8" y="98.5" width="21.3" height="13" rx="2" fill="#5b8069"/><rect x="481.8" y="98.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="0.0" y="117.5" width="40.4" height="13" rx="2" fill="#5b8069"/><rect x="0.0" y="117.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="74.4" y="117.5" width="14.3" height="13" rx="2" fill="#5b8069"/><rect x="74.4" y="117.5" width="2.6" height="13" rx="1" fill="#33513f"/><rect x="341.1" y="117.5" width="72.3" height="13" rx="2" fill="#5b8069"/><rect x="341.1" y="117.5" width="2.5" height="13" rx="1" fill="#33513f"/><rect x="481.8" y="117.5" width="112.8" height="13" rx="2" fill="#5b8069"/><rect x="481.8" y="117.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="0.0" y="136.5" width="46.0" height="13" rx="2" fill="#5b8069"/><rect x="0.0" y="136.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="74.4" y="136.5" width="18.4" height="13" rx="2" fill="#5b8069"/><rect x="74.4" y="136.5" width="2.6" height="13" rx="1" fill="#33513f"/><rect x="341.1" y="136.5" width="8.0" height="13" rx="2" fill="#5b8069"/><rect x="341.1" y="136.5" width="2.5" height="13" rx="1" fill="#33513f"/><rect x="481.8" y="136.5" width="6.9" height="13" rx="2" fill="#5b8069"/><rect x="481.8" y="136.5" width="3.0" height="13" rx="1" fill="#33513f"/></svg><h4>Continuous batching: 4.9 seconds</h4><svg viewBox="0 0 700 153" aria-hidden="true"><rect width="700" height="152" fill="#f0f5e9"/><path d="M0 0.5H700" stroke="#b7cdb2"/><path d="M0 19.5H700" stroke="#b7cdb2"/><path d="M0 38.5H700" stroke="#b7cdb2"/><path d="M0 57.5H700" stroke="#b7cdb2"/><path d="M0 76.5H700" stroke="#b7cdb2"/><path d="M0 95.5H700" stroke="#b7cdb2"/><path d="M0 114.5H700" stroke="#b7cdb2"/><path d="M0 133.5H700" stroke="#b7cdb2"/><path d="M0 152.5H700" stroke="#b7cdb2"/><rect x="0.0" y="3.5" width="22.3" height="13" rx="2" fill="#5b8069"/><rect x="0.0" y="3.5" width="1.5" height="13" rx="1" fill="#33513f"/><rect x="23.8" y="3.5" width="130.5" height="13" rx="2" fill="#5b8069"/><rect x="23.8" y="3.5" width="2.7" height="13" rx="1" fill="#33513f"/><rect x="155.8" y="3.5" width="65.7" height="13" rx="2" fill="#5b8069"/><rect x="155.8" y="3.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="223.0" y="3.5" width="22.6" height="13" rx="2" fill="#5b8069"/><rect x="223.0" y="3.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="0.0" y="22.5" width="65.1" height="13" rx="2" fill="#5b8069"/><rect x="0.0" y="22.5" width="1.5" height="13" rx="1" fill="#33513f"/><rect x="66.6" y="22.5" width="52.3" height="13" rx="2" fill="#5b8069"/><rect x="66.6" y="22.5" width="2.9" height="13" rx="1" fill="#33513f"/><rect x="120.3" y="22.5" width="80.6" height="13" rx="2" fill="#5b8069"/><rect x="120.3" y="22.5" width="3.1" height="13" rx="1" fill="#33513f"/><rect x="202.4" y="22.5" width="196.4" height="13" rx="2" fill="#5b8069"/><rect x="202.4" y="22.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="0.0" y="41.5" width="27.6" height="13" rx="2" fill="#5b8069"/><rect x="0.0" y="41.5" width="4.4" height="13" rx="1" fill="#33513f"/><rect x="29.1" y="41.5" width="32.8" height="13" rx="2" fill="#5b8069"/><rect x="29.1" y="41.5" width="2.9" height="13" rx="1" fill="#33513f"/><rect x="63.4" y="41.5" width="22.4" height="13" rx="2" fill="#5b8069"/><rect x="63.4" y="41.5" width="3.1" height="13" rx="1" fill="#33513f"/><rect x="87.3" y="41.5" width="147.3" height="13" rx="2" fill="#5b8069"/><rect x="87.3" y="41.5" width="2.9" height="13" rx="1" fill="#33513f"/><rect x="1.5" y="60.5" width="34.4" height="13" rx="2" fill="#5b8069"/><rect x="1.5" y="60.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="37.4" y="60.5" width="34.7" height="13" rx="2" fill="#5b8069"/><rect x="37.4" y="60.5" width="2.9" height="13" rx="1" fill="#33513f"/><rect x="73.5" y="60.5" width="37.0" height="13" rx="2" fill="#5b8069"/><rect x="73.5" y="60.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="112.1" y="60.5" width="59.2" height="13" rx="2" fill="#5b8069"/><rect x="112.1" y="60.5" width="2.9" height="13" rx="1" fill="#33513f"/><rect x="172.7" y="60.5" width="97.4" height="13" rx="2" fill="#5b8069"/><rect x="172.7" y="60.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="1.5" y="79.5" width="9.7" height="13" rx="2" fill="#5b8069"/><rect x="1.5" y="79.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="12.7" y="79.5" width="41.0" height="13" rx="2" fill="#5b8069"/><rect x="12.7" y="79.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="55.2" y="79.5" width="294.6" height="13" rx="2" fill="#5b8069"/><rect x="55.2" y="79.5" width="2.7" height="13" rx="1" fill="#33513f"/><rect x="1.5" y="98.5" width="88.6" height="13" rx="2" fill="#5b8069"/><rect x="1.5" y="98.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="91.6" y="98.5" width="36.0" height="13" rx="2" fill="#5b8069"/><rect x="91.6" y="98.5" width="2.7" height="13" rx="1" fill="#33513f"/><rect x="129.1" y="98.5" width="9.5" height="13" rx="2" fill="#5b8069"/><rect x="129.1" y="98.5" width="2.7" height="13" rx="1" fill="#33513f"/><rect x="140.1" y="98.5" width="55.1" height="13" rx="2" fill="#5b8069"/><rect x="140.1" y="98.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="196.7" y="98.5" width="24.8" height="13" rx="2" fill="#5b8069"/><rect x="196.7" y="98.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="223.0" y="98.5" width="113.2" height="13" rx="2" fill="#5b8069"/><rect x="223.0" y="98.5" width="3.0" height="13" rx="1" fill="#33513f"/><rect x="1.5" y="117.5" width="46.8" height="13" rx="2" fill="#5b8069"/><rect x="1.5" y="117.5" width="5.8" height="13" rx="1" fill="#33513f"/><rect x="49.8" y="117.5" width="180.7" height="13" rx="2" fill="#5b8069"/><rect x="49.8" y="117.5" width="3.9" height="13" rx="1" fill="#33513f"/><rect x="231.9" y="117.5" width="6.9" height="13" rx="2" fill="#5b8069"/><rect x="231.9" y="117.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="4.4" y="136.5" width="53.3" height="13" rx="2" fill="#5b8069"/><rect x="4.4" y="136.5" width="2.9" height="13" rx="1" fill="#33513f"/><rect x="59.3" y="136.5" width="18.3" height="13" rx="2" fill="#5b8069"/><rect x="59.3" y="136.5" width="2.8" height="13" rx="1" fill="#33513f"/><rect x="79.0" y="136.5" width="159.7" height="13" rx="2" fill="#5b8069"/><rect x="79.0" y="136.5" width="2.7" height="13" rx="1" fill="#33513f"/></svg>
-      <figcaption>The same 32 requests on the same GPU. Each row is a seat in the batch, dark green is reading the prompt, and light green is writing the answer. With fixed batches, most seats sit empty until the slowest answer is done.</figcaption>
+    <figure class="race" id="race">
+      <div class="lane slow"><div class="who"><b>Fixed batches</b><output>8.5 s</output></div><div class="track"><div class="belt"><svg viewBox="0 0 852 80" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M0 1.5h25v7h-25z"/><path class="r" d="M0 1.5h3v7h-3z"/><path class="w" d="M0 11.5h65v7h-65z"/><path class="r" d="M0 11.5h3v7h-3z"/><path class="w" d="M0 21.5h28v7h-28z"/><path class="r" d="M0 21.5h3v7h-3z"/><path class="w" d="M0 31.5h37v7h-37z"/><path class="r" d="M0 31.5h3v7h-3z"/><path class="w" d="M0 41.5h10v7h-10z"/><path class="r" d="M0 41.5h3v7h-3z"/><path class="w" d="M0 51.5h89v7h-89z"/><path class="r" d="M0 51.5h3v7h-3z"/><path class="w" d="M0 61.5h49v7h-49z"/><path class="r" d="M0 61.5h3v7h-3z"/><path class="w" d="M0 71.5h56v7h-56z"/><path class="r" d="M0 71.5h3v7h-3z"/><path class="w" d="M91 1.5h43v7h-43z"/><path class="r" d="M91 1.5h3v7h-3z"/><path class="w" d="M91 11.5h132v7h-132z"/><path class="r" d="M91 11.5h3v7h-3z"/><path class="w" d="M91 21.5h33v7h-33z"/><path class="r" d="M91 21.5h3v7h-3z"/><path class="w" d="M91 31.5h33v7h-33z"/><path class="r" d="M91 31.5h3v7h-3z"/><path class="w" d="M91 41.5h186v7h-186z"/><path class="r" d="M91 41.5h3v7h-3z"/><path class="w" d="M91 51.5h323v7h-323z"/><path class="r" d="M91 51.5h3v7h-3z"/><path class="w" d="M91 61.5h17v7h-17z"/><path class="r" d="M91 61.5h3v7h-3z"/><path class="w" d="M91 71.5h22v7h-22z"/><path class="r" d="M91 71.5h3v7h-3z"/><path class="w" d="M416 1.5h57v7h-57z"/><path class="r" d="M416 1.5h3v7h-3z"/><path class="w" d="M416 11.5h42v7h-42z"/><path class="r" d="M416 11.5h3v7h-3z"/><path class="w" d="M416 21.5h170v7h-170z"/><path class="r" d="M416 21.5h3v7h-3z"/><path class="w" d="M416 31.5h157v7h-157z"/><path class="r" d="M416 31.5h3v7h-3z"/><path class="w" d="M416 41.5h42v7h-42z"/><path class="r" d="M416 41.5h3v7h-3z"/><path class="w" d="M416 51.5h64v7h-64z"/><path class="r" d="M416 51.5h3v7h-3z"/><path class="w" d="M416 61.5h88v7h-88z"/><path class="r" d="M416 61.5h3v7h-3z"/><path class="w" d="M416 71.5h10v7h-10z"/><path class="r" d="M416 71.5h3v7h-3z"/><path class="w" d="M588 1.5h63v7h-63z"/><path class="r" d="M588 1.5h3v7h-3z"/><path class="w" d="M588 11.5h73v7h-73z"/><path class="r" d="M588 11.5h3v7h-3z"/><path class="w" d="M588 21.5h109v7h-109z"/><path class="r" d="M588 21.5h3v7h-3z"/><path class="w" d="M588 31.5h27v7h-27z"/><path class="r" d="M588 31.5h3v7h-3z"/><path class="w" d="M588 41.5h262v7h-262z"/><path class="r" d="M588 41.5h3v7h-3z"/><path class="w" d="M588 51.5h26v7h-26z"/><path class="r" d="M588 51.5h3v7h-3z"/><path class="w" d="M588 61.5h137v7h-137z"/><path class="r" d="M588 61.5h3v7h-3z"/><path class="w" d="M588 71.5h8v7h-8z"/><path class="r" d="M588 71.5h3v7h-3z"/></svg></div></div></div>
+      <div class="lane fast"><div class="who"><b>Chairlift</b><output>4.9 s</output></div><div class="track"><div class="belt"><svg viewBox="0 0 852 80" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M0 1.5h27v7h-27z"/><path class="r" d="M0 1.5h2v7h-2z"/><path class="w" d="M0 11.5h79v7h-79z"/><path class="r" d="M0 11.5h2v7h-2z"/><path class="w" d="M0 21.5h33v7h-33z"/><path class="r" d="M0 21.5h5v7h-5z"/><path class="w" d="M2 31.5h42v7h-42z"/><path class="r" d="M2 31.5h3v7h-3z"/><path class="w" d="M2 41.5h11v7h-11z"/><path class="r" d="M2 41.5h3v7h-3z"/><path class="w" d="M2 51.5h108v7h-108z"/><path class="r" d="M2 51.5h3v7h-3z"/><path class="w" d="M2 61.5h57v7h-57z"/><path class="r" d="M2 61.5h7v7h-7z"/><path class="w" d="M5 71.5h65v7h-65z"/><path class="r" d="M5 71.5h4v7h-4z"/><path class="w" d="M15 41.5h50v7h-50z"/><path class="r" d="M15 41.5h4v7h-4z"/><path class="w" d="M29 1.5h159v7h-159z"/><path class="r" d="M29 1.5h3v7h-3z"/><path class="w" d="M35 21.5h40v7h-40z"/><path class="r" d="M35 21.5h4v7h-4z"/><path class="w" d="M46 31.5h42v7h-42z"/><path class="r" d="M46 31.5h3v7h-3z"/><path class="w" d="M61 61.5h220v7h-220z"/><path class="r" d="M61 61.5h5v7h-5z"/><path class="w" d="M67 41.5h360v7h-360z"/><path class="r" d="M67 41.5h4v7h-4z"/><path class="w" d="M72 71.5h22v7h-22z"/><path class="r" d="M72 71.5h4v7h-4z"/><path class="w" d="M77 21.5h27v7h-27z"/><path class="r" d="M77 21.5h4v7h-4z"/><path class="w" d="M81 11.5h64v7h-64z"/><path class="r" d="M81 11.5h4v7h-4z"/><path class="w" d="M90 31.5h45v7h-45z"/><path class="r" d="M90 31.5h3v7h-3z"/><path class="w" d="M96 71.5h195v7h-195z"/><path class="r" d="M96 71.5h4v7h-4z"/><path class="w" d="M106 21.5h180v7h-180z"/><path class="r" d="M106 21.5h4v7h-4z"/><path class="w" d="M112 51.5h43v7h-43z"/><path class="r" d="M112 51.5h3v7h-3z"/><path class="w" d="M137 31.5h72v7h-72z"/><path class="r" d="M137 31.5h3v7h-3z"/><path class="w" d="M147 11.5h98v7h-98z"/><path class="r" d="M147 11.5h4v7h-4z"/><path class="w" d="M157 51.5h12v7h-12z"/><path class="r" d="M157 51.5h4v7h-4z"/><path class="w" d="M171 51.5h67v7h-67z"/><path class="r" d="M171 51.5h3v7h-3z"/><path class="w" d="M190 1.5h80v7h-80z"/><path class="r" d="M190 1.5h3v7h-3z"/><path class="w" d="M211 31.5h118v7h-118z"/><path class="r" d="M211 31.5h3v7h-3z"/><path class="w" d="M240 51.5h30v7h-30z"/><path class="r" d="M240 51.5h4v7h-4z"/><path class="w" d="M247 11.5h239v7h-239z"/><path class="r" d="M247 11.5h3v7h-3z"/><path class="w" d="M272 1.5h27v7h-27z"/><path class="r" d="M272 1.5h4v7h-4z"/><path class="w" d="M272 51.5h138v7h-138z"/><path class="r" d="M272 51.5h4v7h-4z"/><path class="w" d="M283 61.5h8v7h-8z"/><path class="r" d="M283 61.5h3v7h-3z"/></svg></div><em>All 32 answered</em></div></div>
+      <figcaption><span>The same 32 requests on one GPU, in real time. Each row is a seat.</span><button type="button" id="again">Play again</button></figcaption>
     </figure>
   </div>
-
-  <div class="work">
-    <div id="research-assistant">
-      <div class="name"><h3>Research assistant</h3><p class="links"><a href="https://github.com/abhnvgrg/Research-Assistant">Code of version one</a></p></div>
-      <p class="story">Splits a question, searches documents and the web, writes a cited answer and reviews it. I built it during my internship, then audited my own code, found 19 problems and wrote it again. On a 12-question test, all 66 citations pointed at a real source, and a second model agreed with 47 of the 48 claims.</p>
-    </div>
-    <div>
-      <div class="name"><h3>Demo Factory</h3><p class="links"><a href="https://youtu.be/7ZbJu9F597s">Video</a></p></div>
-      <p class="story">Turns a company's public help centre into a support agent that names the article it used, and hands over to a person when the docs have no answer. Across three companies' docs, 87 to 100% of its citations were right, and it handed over every question it could not answer.</p>
-    </div>
-    <div>
-      <div class="name"><h3>Amazon ML Challenge 2026</h3><p class="links"><a href="https://github.com/abhnvgrg/amazon-ml-2026-entity-resolution">Code</a></p></div>
-      <p class="story">Which of these messy records are the same business? A solo entry, built in 72 hours, trained on 1.82 million pairs. It scored 0.966 (macro F0.5). The top 50 started at 0.985, and the repo says what I would do about that.</p>
-    </div>
-    <div>
-      <div class="name"><h3>cred-ible</h3><p class="links"><a href="https://cred-ible.vercel.app/">Live site</a><a href="https://github.com/abhnvgrg/Cred-ible">Code</a></p></div>
-      <p class="story">Credit scores, with reasons, for people who have no credit history. A team project that reached the top 40 of 300 at InOut Hacks. I wrote the parsers that read statements from four banks, and the scoring agents.</p>
-    </div>
-    <div>
-      <div class="name"><h3>Portfolio Risk Engine</h3><p class="links"><a href="https://github.com/abhnvgrg/portfolio-risk-engine">Code</a></p></div>
-      <p class="story">How much could this portfolio lose? Value at risk in three ways, 13 past crises replayed as shocks, and three ways to find a better mix, for US and Indian markets.</p>
-    </div>
-    <div>
-      <div class="name"><h3>NyayVault</h3><p class="links"><a href="https://github.com/abhnvgrg/dms-core">Code</a></p></div>
-      <p class="story">An evidence store for police work in which no edit goes unseen. Every entry in the custody log carries the hash of the one before it, and checkpoints are signed, so even someone with the database password leaves a trace.</p>
-    </div>
-    <div>
-      <div class="name"><h3>ARTHUR</h3><p class="links"><a href="https://github.com/abhnvgrg/arthur">Code</a></p></div>
-      <p class="story">A personal assistant with 36 tools that asks before it changes anything, logs every attempt, and checks its own claims: if it says it sent a mail and no mail went out, the answer goes back for a rewrite.</p>
-    </div>
-  </div>
 </section>
 
-<section id="open-source" class="prs">
-  <h2>Open source</h2>
-  <p>Ten pull requests merged since September 2026: into the CVE scanner of the Open Source Security Foundation, IBM's Docling, and a toolkit from Weights &amp; Biases.</p>
-  <table class="ledger">
-    <thead><tr><th scope="col">Project</th><th scope="col">What changed</th><th scope="col">State</th></tr></thead>
-    <tbody>
-      <tr><td><a href="https://github.com/ossf/cve-bin-tool/pull/6690">OSSF CVE Binary Tool #6690</a></td><td>Versions written like v5.4.0 no longer hide from the scan. Over 742,108 affected PHP versions, missed matches fell from 340,005 to 8</td><td class="state">merged</td></tr>
-      <tr><td><a href="https://github.com/ossf/cve-bin-tool/pull/6678">OSSF CVE Binary Tool #6678</a></td><td>Keeps the list of known exploits when cisa.gov cannot be reached, instead of crashing</td><td class="state">merged</td></tr>
-      <tr><td><a href="https://github.com/ossf/cve-bin-tool/pull/6679">OSSF CVE Binary Tool #6679</a></td><td>One place that builds package URLs, in place of a copy in most language parsers</td><td class="state">merged</td></tr>
-      <tr><td><a href="https://github.com/docling-project/docling-pipelines/pull/44">Docling Pipelines #44</a></td><td>A Dropbox connector: paging, lazy downloads, two ways to sign in, 43 tests</td><td class="state">merged</td></tr>
-      <tr><td><a href="https://github.com/docling-project/docling-pipelines/pull/1017">Docling Pipelines #1017</a>, <a href="https://github.com/docling-project/docling-pipelines/pull/1018">#1018</a>, <a href="https://github.com/docling-project/docling-pipelines/pull/1019">#1019</a>, <a href="https://github.com/docling-project/docling-pipelines/pull/1020">#1020</a></td><td>Four fixes: runs that never ended, an adapter nobody could create, secrets that were not JSON, and an option that was offered but not accepted</td><td class="state">merged</td></tr>
-      <tr><td><a href="https://github.com/wandb/rai-toolkit/pull/61">W&amp;B rai-toolkit #61</a></td><td>A written contract for model adapters, and a test suite that any adapter can run against it</td><td class="state">merged</td></tr>
-      <tr><td><a href="https://github.com/wandb/rai-toolkit/pull/68">W&amp;B rai-toolkit #68</a></td><td>Scores that are not numbers no longer pass, with 76 tests</td><td class="state">merged</td></tr>
-      <tr><td><a href="https://github.com/microsoft/autogen/pull/8223">Microsoft AutoGen #8223</a></td><td>Structured output for the Azure AI chat client</td><td class="state">proposed</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section id="background">
-  <h2>Background</h2>
-  <div class="two">
-    <div>
-      <h3>Quadragen Solutions, intern</h3>
-      <p class="when">June to July 2026</p>
-      <p>Built the research assistant above: LangGraph, FastAPI, streaming answers, sign-in and usage limits.</p>
+<div class="quilt">
+  <section class="tile demo">
+    <div class="say">
+      <h2>Demo Factory</h2>
+      <p>Turns a company's help pages into a support agent that shows its source.</p>
+      <p class="links"><a href="https://youtu.be/7ZbJu9F597s">Watch the video</a></p>
     </div>
-    <div>
-      <h3>B.Tech in computer science and engineering</h3>
-      <p class="when">2024 to 2028 (expected)</p>
-      <p>With a focus on AI and machine learning.</p>
-    </div>
-  </div>
-  <p style="margin-top:var(--u)">I mostly work in Python: PyTorch, FastAPI, LangGraph, scikit-learn and LightGBM, PostgreSQL, Docker, pytest.</p>
-</section>
+    <a class="film" href="https://youtu.be/7ZbJu9F597s" tabindex="-1" aria-hidden="true"><img src="img/demo-factory.webp" width="1280" height="720" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.500z"/></svg></span></a>
+  </section>
 
-<div class="end" id="contact">
-  <h2>Got a number that looks too good?</h2>
-  <p>I'd like to take a look. I'm also happy to hear about internships, contract work, or a bug you can't explain.</p>
-  <div class="actions">
-    <a class="button" href="mailto:abhinavdev.co@gmail.com">abhinavdev.co@gmail.com</a>
-    <a href="https://www.linkedin.com/in/abhnvgrg/">LinkedIn</a>
-    <a href="https://github.com/abhnvgrg">GitHub</a>
-    <a href="resume.pdf">Resume (PDF)</a>
-  </div>
+  <section class="tile research" id="research-assistant">
+    <div class="say">
+      <h2>Research assistant</h2>
+      <p>Answers with sources. A second model checked 48 of its claims, and 47 held up.</p>
+    </div>
+    <svg class="claims" viewBox="0 0 432 144" role="img" aria-label="48 dots, one for each claim. 47 are green and one is circled in red."><circle cx="18" cy="18" r="12"/><circle cx="54" cy="18" r="12"/><circle cx="90" cy="18" r="12"/><circle cx="126" cy="18" r="12"/><circle cx="162" cy="18" r="12"/><circle cx="198" cy="18" r="12"/><circle cx="234" cy="18" r="12"/><circle cx="270" cy="18" r="12"/><circle cx="306" cy="18" r="12"/><circle cx="342" cy="18" r="12"/><circle cx="378" cy="18" r="12"/><circle cx="414" cy="18" r="12"/><circle cx="18" cy="54" r="12"/><circle cx="54" cy="54" r="12"/><circle cx="90" cy="54" r="12"/><circle cx="126" cy="54" r="12"/><circle cx="162" cy="54" r="12"/><circle cx="198" cy="54" r="12"/><circle cx="234" cy="54" r="12"/><circle cx="270" cy="54" r="12"/><circle cx="306" cy="54" r="12"/><circle cx="342" cy="54" r="12"/><circle cx="378" cy="54" r="12"/><circle cx="414" cy="54" r="12"/><circle cx="18" cy="90" r="12"/><circle cx="54" cy="90" r="12"/><circle cx="90" cy="90" r="12"/><circle cx="126" cy="90" r="12"/><circle cx="162" cy="90" r="12"/><circle cx="198" cy="90" r="12"/><circle class="odd" cx="234" cy="90" r="12"/><circle cx="270" cy="90" r="12"/><circle cx="306" cy="90" r="12"/><circle cx="342" cy="90" r="12"/><circle cx="378" cy="90" r="12"/><circle cx="414" cy="90" r="12"/><circle cx="18" cy="126" r="12"/><circle cx="54" cy="126" r="12"/><circle cx="90" cy="126" r="12"/><circle cx="126" cy="126" r="12"/><circle cx="162" cy="126" r="12"/><circle cx="198" cy="126" r="12"/><circle cx="234" cy="126" r="12"/><circle cx="270" cy="126" r="12"/><circle cx="306" cy="126" r="12"/><circle cx="342" cy="126" r="12"/><circle cx="378" cy="126" r="12"/><circle cx="414" cy="126" r="12"/><path class="ring" pathLength="1" transform="translate(206 68)" d="M39 5C23-1 5 6 3 20C1 34 20 41 34 38C51 35 57 21 51 11C46 3 32 1 20 6"/></svg>
+    <p class="links"><a href="https://github.com/abhnvgrg/Research-Assistant">Code of version one</a></p>
+  </section>
+
+  <section class="tile vault">
+    <div class="say">
+      <h2>NyayVault</h2>
+      <p>Police evidence logs that nobody can change in secret. Try it.</p>
+    </div>
+    <ol id="log">
+      <li><span>Phone collected, 09:12</span><code>8042d01a</code></li>
+      <li><span>Sealed in bag 14, <time>09:40</time></span><code>25feb6bf</code></li>
+      <li><span>Sent to the lab, 11:05</span><code>dc24bb09</code></li>
+      <li><span>Returned, 16:30</span><code>13697b1b</code></li>
+    </ol>
+    <div class="try"><button type="button" id="tamper">Change entry 2</button><span id="verdict" role="status"></span></div>
+    <p class="links"><a href="https://github.com/abhnvgrg/dms-core">Code</a></p>
+  </section>
+
+  <section class="tile cred">
+    <div class="say">
+      <h2>cred-ible</h2>
+      <p>Credit scores, with reasons, for people who have no credit history. Top 40 of 300 at InOut Hacks.</p>
+      <p class="links"><a href="https://cred-ible.vercel.app/">Live site</a><a href="https://github.com/abhnvgrg/Cred-ible">Code</a></p>
+    </div>
+    <div class="result">
+      <svg viewBox="0 0 200 176" role="img" aria-label="A score of 845 out of 900"><path class="rail" d="M31.2 148.2A84 84 0 1 1 168.8 148.2"/><path class="fill" d="M31.2 148.2A84 84 0 1 1 168.8 148.2" pathLength="100" stroke-dasharray="90.8 200"/><text x="100" y="112">845</text><text class="of" x="100" y="138">out of 900</text></svg>
+      <ul>
+        <li style="--v:98%">Income is steady<b>98</b><i></i></li>
+        <li style="--v:100%">Pays on time<b>100</b><i></i></li>
+        <li style="--v:79%">Safety cushion<b>79</b><i></i></li>
+      </ul>
+      <p>Raju, a demo borrower</p>
+    </div>
+  </section>
+
+  <section class="tile amazon">
+    <div class="say">
+      <h2>Amazon ML Challenge</h2>
+      <p>Which records are the same business? Solo, in 72 hours. I scored 0.966; the top 50 started at 0.985.</p>
+    </div>
+    <ul>
+      <li>Sharma Electricals Pvt Ltd<small>14 MG Road, Pune</small></li>
+      <li class="same"><svg class="ic ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span lang="hi">शर्मा इलेक्ट्रिकल्स</span><small>MG Rd 14, Pune</small></li>
+      <li class="other"><svg class="ic no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M8 8l8 8M16 8l-8 8"/></svg>Sharma Electrical Works<small>41 MG Road, Pune</small></li>
+    </ul>
+    <p class="links"><a href="https://github.com/abhnvgrg/amazon-ml-2026-entity-resolution">Code</a></p>
+  </section>
+
+  <section class="tile risk">
+    <div class="say">
+      <h2>Portfolio Risk Engine</h2>
+      <p>Replays 13 past crises on your money. Here, 60% stocks and 40% bonds.</p>
+    </div>
+    <ul class="falls" aria-label="Loss in each crash"><li style="--h:61.4%"><span>2000</span><i></i><b>&minus;19%</b></li><li style="--h:100.0%"><span>2008</span><i></i><b>&minus;32%</b></li><li style="--h:15.8%"><span>2010</span><i></i><b>&minus;5%</b></li><li style="--h:20.3%"><span>2015</span><i></i><b>&minus;6%</b></li><li style="--h:20.3%"><span>2018</span><i></i><b>&minus;6%</b></li><li style="--h:67.1%"><span>2020</span><i></i><b>&minus;21%</b></li></ul>
+    <p class="links"><a href="https://github.com/abhnvgrg/portfolio-risk-engine">Code</a></p>
+  </section>
+
+  <section class="tile arthur">
+    <div class="say">
+      <h2>ARTHUR</h2>
+      <p>An assistant with 36 tools that asks before it acts.</p>
+    </div>
+    <div class="dialog" id="arthur">
+      <p>Send this email to Meera?</p>
+      <blockquote>Running ten minutes late.</blockquote>
+      <div><button type="button" data-say="Sent, and checked that it really left.">Allow</button><button type="button" data-say="Not sent. The attempt is in the log.">Deny</button></div>
+      <span role="status">Nothing happens until you answer.</span>
+    </div>
+    <p class="links"><a href="https://github.com/abhnvgrg/arthur">Code</a></p>
+  </section>
 </div>
+
+<section class="oss" id="open-source">
+  <div class="wrap">
+    <h2>Eleven pull requests merged</h2>
+    <div class="drop" id="drop">
+      <div><b>340,005</b><i></i></div>
+      <div><b>8</b><i></i></div>
+      <p>Vulnerable PHP versions a security scanner missed, before and after my fix.</p>
+    </div>
+    <div class="cols">
+      <div><h3>OSSF CVE Binary Tool</h3><ul>
+        <li><a href="https://github.com/ossf/cve-bin-tool/pull/6690">Versions written v5.4.0</a></li>
+        <li><a href="https://github.com/ossf/cve-bin-tool/pull/6678">Works when cisa.gov is down</a></li>
+        <li><a href="https://github.com/ossf/cve-bin-tool/pull/6679">One builder for package URLs</a></li></ul></div>
+      <div><h3>IBM Docling</h3><ul>
+        <li><a href="https://github.com/docling-project/docling-pipelines/pull/44">Dropbox connector</a></li>
+        <li><a href="https://github.com/docling-project/docling-pipelines/pull/1017">Runs that never ended</a></li>
+        <li><a href="https://github.com/docling-project/docling-pipelines/pull/1018">Adapter nobody could create</a></li>
+        <li><a href="https://github.com/docling-project/docling-pipelines/pull/1019">Secrets that were not JSON</a></li>
+        <li><a href="https://github.com/docling-project/docling-pipelines/pull/1020">Option that was refused</a></li></ul></div>
+      <div><h3>Weights &amp; Biases</h3><ul>
+        <li><a href="https://github.com/wandb/rai-toolkit/pull/68">NaN no longer passes</a></li>
+        <li><a href="https://github.com/wandb/rai-toolkit/pull/61">Contract tests for adapters</a></li></ul></div>
+      <div><h3>OWASP legacy2mcp</h3><ul>
+        <li><a href="https://github.com/OWASP/legacy2mcp/pull/397">Finds Starlette routes</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" aria-label="Background">
+  <div class="wrap">
+    <div><h3>Quadragen Solutions</h3><p>Intern, summer 2026</p></div>
+    <div><h3>B.Tech in CSE (AI and ML)</h3><p>2024 to 2028</p></div>
+    <div><h3>Everyday tools</h3><p>Python, PyTorch, FastAPI, LangGraph, PostgreSQL, Docker</p></div>
+  </div>
+</section>
+
+<section class="end" id="contact">
+  <div class="wrap">
+    <h2>Got a number that looks too good?</h2>
+    <div class="actions">
+      <a class="button" href="mailto:abhinavdev.co@gmail.com">abhinavdev.co@gmail.com</a>
+      <a href="https://www.linkedin.com/in/abhnvgrg/">LinkedIn</a>
+      <a href="https://github.com/abhnvgrg">GitHub</a>
+      <a href="resume.pdf">Resume</a>
+    </div>
+  </div>
+</section>
 </main>
-
-</div>
+<script src="app.js"></script>
 </body>
 </html>
